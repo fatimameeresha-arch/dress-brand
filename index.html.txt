@@ -1,0 +1,465 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maison Élan | Women's Fashion</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #faf7f2;
+    color: #30251f;
+}
+
+header {
+    background: #fff;
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px #0000000a;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    letter-spacing: 3px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #30251f;
+    margin-left: 25px;
+    font-size: 13px;
+}
+
+nav a:hover {
+    color: #a87968;
+}
+
+.hero {
+    min-height: 600px;
+    background:
+    linear-gradient(90deg, #241c1a99, transparent),
+    url('https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=1800');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    padding: 8%;
+    color: white;
+}
+
+.hero-content {
+    max-width: 550px;
+}
+
+.hero h1 {
+    font: 65px 'Playfair Display', serif;
+    margin: 20px 0;
+}
+
+.hero p {
+    line-height: 1.9;
+    margin-bottom: 25px;
+}
+
+.btn {
+    display: inline-block;
+    background: #30251f;
+    color: white;
+    padding: 14px 30px;
+    border: none;
+    text-decoration: none;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: #a87968;
+}
+
+.section {
+    padding: 75px 7%;
+    text-align: center;
+}
+
+.section h2 {
+    font: 42px 'Playfair Display', serif;
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    color: #887d74;
+    margin-bottom: 40px;
+}
+
+.categories {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.category {
+    height: 400px;
+    position: relative;
+    overflow: hidden;
+}
+
+.category img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .5s;
+}
+
+.category:hover img {
+    transform: scale(1.07);
+}
+
+.category h3 {
+    position: absolute;
+    bottom: 25px;
+    left: 20px;
+    color: white;
+    font: 30px 'Playfair Display', serif;
+}
+
+.products {
+    background: #f1eae2;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.product {
+    background: white;
+    text-align: left;
+    padding-bottom: 18px;
+}
+
+.product img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+}
+
+.product h3 {
+    font: 20px 'Playfair Display', serif;
+    margin: 14px 12px 7px;
+}
+
+.product p {
+    margin: 0 12px 10px;
+    color: #887d74;
+    font-size: 13px;
+}
+
+.product button {
+    margin-left: 12px;
+}
+
+.story {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 45px;
+    text-align: left;
+}
+
+.story img {
+    width: 100%;
+    max-height: 500px;
+    object-fit: cover;
+}
+
+.story p {
+    line-height: 2;
+    color: #81766d;
+    margin: 20px 0;
+}
+
+.newsletter {
+    background: #e9dcd1;
+}
+
+.newsletter input {
+    padding: 14px;
+    width: 260px;
+    max-width: 65%;
+    border: 1px solid #c8b6a8;
+    background: white;
+}
+
+footer {
+    background: #30251f;
+    color: white;
+    padding: 45px 7%;
+    text-align: center;
+}
+
+footer p {
+    color: #d0c3ba;
+    margin-top: 12px;
+}
+
+.cart {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    background: #30251f;
+    color: white;
+    padding: 15px 20px;
+    border-radius: 30px;
+    z-index: 10;
+    cursor: pointer;
+}
+
+#cartItems {
+    position: fixed;
+    right: 20px;
+    bottom: 85px;
+    width: 280px;
+    max-height: 350px;
+    overflow-y: auto;
+    background: white;
+    box-shadow: 0 3px 20px #0002;
+    padding: 20px;
+    display: none;
+    z-index: 11;
+}
+
+@media(max-width: 850px) {
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .categories {
+        grid-template-columns: 1fr 1fr;
+    }
+    .story {
+        grid-template-columns: 1fr;
+    }
+    nav a {
+        margin-left: 10px;
+    }
+}
+
+@media(max-width: 550px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+    nav a {
+        margin: 5px;
+        font-size: 11px;
+    }
+    .hero {
+        min-height: 500px;
+    }
+    .hero h1 {
+        font-size: 43px;
+    }
+    .categories {
+        grid-template-columns: 1fr;
+    }
+    .category {
+        height: 350px;
+    }
+    .product-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+    .product img {
+        height: 230px;
+    }
+    .section {
+        padding: 55px 5%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">MAISON ÉLAN</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#collections">Collections</a>
+        <a href="#shop">Shop</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <p>THE NEW SEASON COLLECTION</p>
+        <h1>Elegance That Defines You.</h1>
+        <p>Discover timeless fashion, beautiful designs and luxury outfits created for modern women.</p>
+        <a href="#shop" class="btn">SHOP NOW →</a>
+    </div>
+</section>
+
+<section class="section" id="collections">
+    <h2>Our Collections</h2>
+    <p class="subtitle">Discover your signature style.</p>
+
+    <div class="categories">
+        <div class="category">
+            <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=800" alt="Eastern fashion">
+            <h3>Eastern Wear</h3>
+        </div>
+
+        <div class="category">
+            <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=800" alt="Casual fashion">
+            <h3>Casual Wear</h3>
+        </div>
+
+        <div class="category">
+            <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=800" alt="Formal fashion">
+            <h3>Formal Wear</h3>
+        </div>
+    </div>
+</section>
+
+<section class="section products" id="shop">
+    <h2>New Arrivals</h2>
+    <p class="subtitle">A little luxury in every detail.</p>
+
+    <div class="product-grid">
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=700" alt="Elegant dress">
+            <h3>Elegant Dress</h3>
+            <p>Rs. 5,500</p>
+            <button class="btn" onclick="addCart('Elegant Dress',5500)">Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1539008835657-9e8e9680c956?w=700" alt="Luxury outfit">
+            <h3>Luxury Outfit</h3>
+            <p>Rs. 8,500</p>
+            <button class="btn" onclick="addCart('Luxury Outfit',8500)">Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1551163943-3f6a855d1153?w=700" alt="Modern pret">
+            <h3>Modern Pret</h3>
+            <p>Rs. 4,500</p>
+            <button class="btn" onclick="addCart('Modern Pret',4500)">Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=700" alt="Designer collection">
+            <h3>Designer Collection</h3>
+            <p>Rs. 9,500</p>
+            <button class="btn" onclick="addCart('Designer Collection',9500)">Add to Cart</button>
+        </div>
+
+    </div>
+</section>
+
+<section class="section story" id="about">
+    <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=1000" alt="Fashion model">
+    <div>
+        <h2>Our Story</h2>
+        <p>Maison Élan celebrates the beauty of individuality. We believe every woman deserves to feel confident, elegant and beautiful.</p>
+        <p>Our designs combine modern fashion with timeless sophistication.</p>
+        <a href="#shop" class="btn">EXPLORE MORE</a>
+    </div>
+</section>
+
+<section class="section newsletter">
+    <h2>Join Our Fashion World</h2>
+    <p class="subtitle">Subscribe to receive updates about new collections.</p>
+    <form onsubmit="subscribe(event)">
+        <input type="email" id="email" placeholder="Enter your email" required>
+        <button class="btn">SUBSCRIBE</button>
+    </form>
+</section>
+
+<footer id="contact">
+    <div class="logo">MAISON ÉLAN</div>
+    <p>Elegance. Confidence. Style.</p>
+    <p>Instagram | Facebook | Contact Us</p>
+    <p>© 2026 Maison Élan. All Rights Reserved.</p>
+</footer>
+
+<div class="cart" onclick="toggleCart()">
+    🛍 Cart (<span id="count">0</span>)
+</div>
+
+<div id="cartItems">
+    <h3>Your Shopping Cart</h3>
+    <div id="cartList"></div>
+    <p id="total">Total: Rs. 0</p>
+</div>
+
+<script>
+let cart = [];
+
+function addCart(name, price) {
+    cart.push({name, price});
+    updateCart();
+    alert(name + " added to cart!");
+}
+
+function updateCart() {
+    document.getElementById("count").innerText = cart.length;
+
+    let list = document.getElementById("cartList");
+    let total = 0;
+
+    list.innerHTML = "";
+
+    cart.forEach((item, index) => {
+        total += item.price;
+
+        list.innerHTML += `
+            <p>
+                ${item.name} - Rs. ${item.price}
+                <button onclick="removeCart(${index})">Remove</button>
+            </p>
+        `;
+    });
+
+    document.getElementById("total").innerText =
+        "Total: Rs. " + total.toLocaleString();
+}
+
+function removeCart(index) {
+    cart.splice(index, 1);
+    updateCart();
+}
+
+function toggleCart() {
+    let box = document.getElementById("cartItems");
+    box.style.display =
+        box.style.display === "block" ? "none" : "block";
+}
+
+function subscribe(event) {
+    event.preventDefault();
+    alert("Thank you for subscribing!");
+    document.getElementById("email").value = "";
+}
+</script>
+
+</body>
+</html>
